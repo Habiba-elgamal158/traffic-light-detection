@@ -4,7 +4,7 @@ import streamlit as st
 from model.predict import MODEL_PATH, inference, process_video
 from model.preprocess import read_image
 
-st.set_page_config(page_title="Traffic light detection", page_icon="🚦", layout="centered")
+st.set_page_config(page_title="Traffic light detection", page_icon="🚦")
 st.title("🚦 Traffic light detection")
 st.write("Upload a road scene and see which light is showing.")
 
@@ -22,8 +22,10 @@ if not MODEL_PATH.exists():
     st.error(f"Model file is missing. Put it at model/{MODEL_PATH.name}")
     st.stop()
 
-COLORS = {"red": "#FF3B30", "yellow": "#FFC400", "green": "#22C55E"}
+conf = st.sidebar.slider("Minimum confidence", 0.05, 0.9, 0.3, 0.05)
+source = st.radio("Input", ["Image", "Webcam", "Video"], horizontal=True)
 
+COLORS = {"red": "#FF3B30", "yellow": "#FFC400", "green": "#22C55E"}
 
 def signal(states):
     lamps = "".join(
@@ -43,9 +45,6 @@ def show(file):
     else:
         st.info("No traffic lights found. Try a lower confidence or a clearer picture.")
 
-conf = st.sidebar.slider("Minimum confidence", 0.05, 0.9, 0.3, 0.05)
-source = st.radio("Input", ["Image", "Webcam", "Video"], horizontal=True)
-
 if source == "Image":
     file = st.file_uploader("Upload a road image", type=["jpg", "jpeg", "png"])
     if file:
@@ -61,4 +60,8 @@ else:
             src = Path(tmp) / f"input{Path(file.name).suffix}"
             out = Path(tmp) / "output.mp4"
             src.write_bytes(file.getbuffer())
-            bar = st.progress(0.0, text="Processing
+            bar = st.progress(0.0, text="Processing video")
+            process_video(src, out, conf, lambda p: bar.progress(p, text="Processing video"))
+            data = out.read_bytes()
+        st.video(data)
+        st.download_button("Download result", data, "detected.mp4", "video/mp4")
