@@ -3,7 +3,6 @@ import numpy as np
 
 MAX_WIDTH = 1920
 
-
 def resize(image):
     h, w = image.shape[:2]
     if w <= MAX_WIDTH:
