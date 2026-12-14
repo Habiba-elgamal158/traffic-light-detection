@@ -37,6 +37,3 @@ traffic-light-detection.ipynb   EDA, training and evaluation
 
 ## Limitations
 The model was trained on US roads only. Yellow is the weakest class because it has few examples, and small or distant lights are harder to detect.
-
-## Contributions
-This is an individual project. All work was done by YOUR_NAME.
