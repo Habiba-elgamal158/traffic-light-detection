@@ -3,7 +3,8 @@
 Detects traffic lights and classifies their state (red, yellow, green) from images, webcam snapshots and videos, using YOLOv8s with a Streamlit interface.
 
 ## Demo
-[Live app](PUT_YOUR_STREAMLIT_LINK_HERE)
+- [Live app](https://traffic-light-detection-ufesjz4krtxsbexn64dse3.streamlit.app/)
+- [Demo video](https://drive.google.com/file/d/1wA0eKwWLRW6IizND2YFi8j_wL-KbV10m/view?usp=sharing)
 
 ## Features
 - Image upload, webcam snapshot and video upload
